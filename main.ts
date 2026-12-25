@@ -15,6 +15,11 @@ if (parsed.posts.length > 4) {
   // instead of letting the grader silently drop the extras.
   throw new Error("POSTS.json lists more than the four posts allowed");
 }
+if (new Set(parsed.posts).size !== parsed.posts.length) {
+  // Each listed post must answer a different pool post, so a repeated
+  // URL can only be a paste error; refuse it before submission.
+  throw new Error("POSTS.json lists the same X post URL twice");
+}
 for (const post of parsed.posts) {
   if (typeof post !== "string" || !post.startsWith("https://x.com/")) {
     throw new Error(`Not an X post URL: ${String(post)}`);
